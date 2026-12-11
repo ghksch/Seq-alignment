@@ -2,6 +2,7 @@
   "name": "sequence-alignment-check",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": ">=22" },
   "description": "Check Sanger sequencing reads against a reference in the browser.",
   "scripts": {
     "test": "node --test test/*.test.js",

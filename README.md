@@ -35,7 +35,7 @@ SnapGene `.dna` files are not read directly; export them as GenBank or FASTA fir
 ## Develop 👩‍💻
 
 ```
-npm test        # unit tests (Node 18 or newer, no dependencies)
+npm test        # unit tests (Node 22 or newer, no dependencies)
 npm run build   # rebuilds sequence-alignment-check.html from src/
 ```
 
