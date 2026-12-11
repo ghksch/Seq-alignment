@@ -26,9 +26,9 @@ Differences on bases below the quality threshold (Q20 by default) and ambiguous 
 
 ## How to use it 🧾
 
-Open **`sequence-alignment-check.html`** in any browser. It is one self-contained file and works offline with a double-click. Press **Try an example** to see a simulated reverse read with one real mutation and one weak double peak.
+Open **`sequence-alignment-check.html`** in any browser. It is one self-contained file and works offline. Press **Try an example** to see a simulated reverse read with one real mutation and one weak double peak.
 
-Nothing is uploaded: files are read by the page itself and never leave your computer. The page makes no network requests.
+Nothing is uploaded or stored anywhere: files are read by the page itself and never leave your computer. The page makes no network requests.
 
 SnapGene `.dna` files are not read directly; export them as GenBank or FASTA first.
 
