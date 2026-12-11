@@ -1,0 +1,10 @@
+{
+  "name": "sequence-alignment-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check Sanger sequencing reads against a reference in the browser.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node build.js"
+  }
+}

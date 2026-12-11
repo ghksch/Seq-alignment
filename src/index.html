@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequence alignment check</title>
+<meta name="description" content="Check a Sanger sequencing read (.ab1 or FASTA) against a reference sequence in your browser: alignment, mutations, indels, low-quality bases and the chromatogram at every difference.">
+<meta name="theme-color" content="#d6336c">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#">
+      <b>Sequence alignment check</b>
+    </a>
+    <span class="local" title="Files are read by this page only. Nothing is uploaded."><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/></svg>Files stay on your computer</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Is my clone correct?</h1>
+    <p>Drop in a Sanger read and the sequence it should match. You get the alignment, every mutation and indel with its position, and the trace at each difference, so you can judge it at a glance.</p>
+  </section>
+
+  <form class="inputs" id="form" novalidate>
+    <div class="card in-card" id="readCard">
+      <div class="step"><span class="num">1</span><h2>Sequencing read</h2></div>
+      <label class="drop" id="readDrop">
+        <input type="file" id="readFile" accept=".ab1,.abi,.ab,.fasta,.fa,.fas,.seq,.txt">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0l-4 4m4-4l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span><b>Drop an .ab1 file</b> or click to choose<br><small>FASTA or .seq works too (no trace then)</small></span>
+      </label>
+      <div class="loaded" id="readLoaded" hidden></div>
+      <details class="paste" id="readPasteBox">
+        <summary>…or paste the read sequence</summary>
+        <textarea id="readPaste" rows="4" spellcheck="false" placeholder="ACGT… or FASTA"></textarea>
+      </details>
+    </div>
+
+    <div class="card in-card" id="refCard">
+      <div class="step"><span class="num">2</span><h2>Reference</h2></div>
+      <label class="drop" id="refDrop">
+        <input type="file" id="refFile" accept=".fasta,.fa,.fas,.fna,.txt,.seq,.gb,.gbk,.genbank,.ape">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0l-4 4m4-4l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span><b>Drop FASTA or GenBank</b> or click to choose<br><small>For SnapGene files: export as GenBank or FASTA first</small></span>
+      </label>
+      <div class="loaded" id="refLoaded" hidden></div>
+      <details class="paste" id="refPasteBox">
+        <summary>…or paste the reference sequence</summary>
+        <textarea id="refPaste" rows="4" spellcheck="false" placeholder="ACGT… or FASTA"></textarea>
+      </details>
+      <label class="chk"><input type="checkbox" id="circular"> <span>Circular (plasmid)<small>Lets a read run across position 1.</small></span></label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary" id="go">Check read</button>
+      <button type="button" class="ghost" id="example">Try an example</button>
+      <label class="qmin">Quality threshold
+        <select id="minQ">
+          <option value="15">Q15</option>
+          <option value="20" selected>Q20 (1 error in 100)</option>
+          <option value="30">Q30 (1 in 1,000)</option>
+        </select>
+      </label>
+      <p class="err" id="err" role="alert" hidden></p>
+    </div>
+  </form>
+
+  <section id="results" class="results" aria-live="polite" hidden></section>
+</main>
+
+<footer class="foot wrap">
+  <p>Sequence alignment check is a helper for reading sequencing results. It is provided as is, without any warranty. Always confirm important calls by looking at the trace yourself.</p>
+  <p>Everything runs in this page: your files are not uploaded or stored anywhere.</p>
+</footer>
+
+<script src="core.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+<script>
+setTimeout(function () {
+  if (window.SangerCore && window.SangerApp) return;
+  var m = document.querySelector('main');
+  if (m) m.insertAdjacentHTML('afterbegin', '<div style="max-width:560px;margin:16px 0;padding:16px;border:2px solid #e07b00;border-radius:12px;background:#fff4e2;color:#5a3300">' +
+    '<h2 style="margin:0 0 8px">The page could not load its other files</h2>' +
+    '<p>Open <b>sequence-alignment-check.html</b> instead. It is one file with everything inside and works with a double-click.</p></div>');
+}, 1500);
+</script>
+</body>
+</html>
